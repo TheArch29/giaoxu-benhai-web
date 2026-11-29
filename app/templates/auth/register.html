@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Đăng ký · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Đăng ký tài khoản thiếu nhi</h1>
+  <p class="muted">Dành cho phụ huynh. Số điện thoại phải trùng với số đã khai với Ban học tập. Mỗi số điện thoại đăng ký tối đa 3 em.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.ma_tn, autocapitalize="characters") }}
+    {{ field(form.sdt, inputmode="tel", autocomplete="tel") }}
+    {{ field(form.password, autocomplete="new-password") }}
+    {{ field(form.password2, autocomplete="new-password") }}
+    <button type="submit">Đăng ký</button>
+  </form>
+  <p class="muted">Đã có tài khoản? <a href="{{ url_for('auth.login') }}">Đăng nhập</a></p>
+</section>
+{% endblock %}

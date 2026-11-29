@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Quản trị · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<nav class="tabs admin-tabs" aria-label="Mục quản trị">
+  <a href="{{ url_for('admin.index') }}">Tổng quan</a>
+  <a href="{{ url_for('admin.danh_sach', slug='tin-tuc') }}">Tin tức</a>
+  <a href="{{ url_for('admin.danh_sach', slug='gio-le-thuong') }}">Giờ lễ thường</a>
+  <a href="{{ url_for('admin.danh_sach', slug='le-trong') }}">Lễ trọng</a>
+  <a href="{{ url_for('admin.danh_sach', slug='loi-chua') }}">Lời Chúa</a>
+  <a href="{{ url_for('admin.danh_sach', slug='lich-thieu-nhi') }}">Lịch thiếu nhi</a>
+  <a href="{{ url_for('admin.danh_sach', slug='hinh-anh') }}">Hình ảnh</a>
+</nav>
+{% block admin %}{% endblock %}
+{% endblock %}

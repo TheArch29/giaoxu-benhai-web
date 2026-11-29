@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Giờ lễ · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<h1>Giờ lễ</h1>
+
+<section class="card">
+  <h2>Lễ trọng sắp tới</h2>
+  {% if le_trong_sap_toi %}
+    <table>
+      <thead><tr><th>Ngày</th><th>Giờ</th><th>Lễ</th></tr></thead>
+      <tbody>
+        {% for le in le_trong_sap_toi %}
+          <tr>
+            <td>{{ le.ngay|ngay }}</td>
+            <td>{{ le.gio|gio }}</td>
+            <td>{{ le.ten_le }}{% if le.ghi_chu %}<br><span class="muted">{{ le.ghi_chu }}</span>{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Hiện chưa có lễ trọng nào sắp tới.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Giờ lễ thường</h2>
+  {% if theo_thu %}
+    <table>
+      <thead><tr><th>Ngày</th><th>Giờ lễ</th></tr></thead>
+      <tbody>
+        {% for thu, ds in theo_thu|dictsort %}
+          <tr>
+            <td>{{ ds[0].thu_label }}</td>
+            <td>{% for le in ds %}{{ le.gio|gio }}{% if le.ghi_chu %} ({{ le.ghi_chu }}){% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">Chưa có giờ lễ.</p>
+  {% endif %}
+</section>
+{% endblock %}

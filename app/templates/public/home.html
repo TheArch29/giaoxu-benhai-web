@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import gio_le_list %}
+{% block content %}
+<section class="card">
+  <h1>Giờ lễ hôm nay</h1>
+  <p class="muted">{{ ["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","Chủ nhật"][hom_nay.weekday()] }}, {{ hom_nay|ngay }}</p>
+  {{ gio_le_list(le_thuong, le_trong) }}
+  <p><a href="{{ url_for('public.gio_le') }}">Xem thêm giờ lễ →</a></p>
+</section>
+
+<section class="card">
+  <h2>Lời Chúa hôm nay</h2>
+  {% if loi_chua %}
+    {% if loi_chua.trich_dan %}<p class="muted">{{ loi_chua.trich_dan }}</p>{% endif %}
+    <p class="excerpt">{{ loi_chua.noi_dung|truncate(300) }}</p>
+    <p><a href="{{ url_for('public.loi_chua') }}">Đọc tiếp →</a></p>
+  {% else %}
+    <p class="muted">Chưa có Lời Chúa cho hôm nay.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Tin tức, thông báo mới</h2>
+  {% if tin_moi %}
+    <ul class="news-list">
+      {% for tin in tin_moi %}
+        <li>
+          <span class="tag">{{ LOAI_TIN[tin.loai] }}</span>
+          <a href="{{ url_for('public.tin_chi_tiet', tin_id=tin.id) }}">{{ tin.tieu_de }}</a>
+          <span class="muted">{{ tin.ngay_dang|ngay }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('public.tin_tuc') }}">Tất cả tin tức →</a></p>
+  {% else %}
+    <p class="muted">Chưa có tin nào.</p>
+  {% endif %}
+</section>
+{% endblock %}

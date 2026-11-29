@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Lịch sinh hoạt thiếu nhi · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<h1>Lịch sinh hoạt thiếu nhi</h1>
+<nav class="month-nav" aria-label="Chọn tháng">
+  <a href="{{ url_for('thieu_nhi.lich', thang=thang_truoc.strftime('%Y-%m')) }}">← Tháng {{ thang_truoc.month }}</a>
+  <strong>Tháng {{ dau_thang.month }}/{{ dau_thang.year }}</strong>
+  <a href="{{ url_for('thieu_nhi.lich', thang=thang_sau.strftime('%Y-%m')) }}">Tháng {{ thang_sau.month }} →</a>
+</nav>
+{% if ds %}
+  <table>
+    <thead><tr><th>Ngày</th><th>Nội dung</th></tr></thead>
+    <tbody>
+      {% for muc in ds %}
+        <tr><td>{{ muc.ngay|ngay }}</td><td class="prose">{{ muc.noi_dung }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="muted">Chưa có lịch cho tháng này.</p>
+{% endif %}
+<p class="muted">Xem điểm và chuyên cần của em: <a href="{{ url_for('thieu_nhi.thong_tin') }}">Thông tin và điểm</a> (cần đăng nhập).</p>
+{% endblock %}

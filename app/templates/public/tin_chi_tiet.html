@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ tin.tieu_de }} · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<article>
+  <p><span class="tag">{{ LOAI_TIN[tin.loai] }}</span> <span class="muted">{{ tin.ngay_dang|ngay }}</span></p>
+  <h1>{{ tin.tieu_de }}</h1>
+  <div class="prose">{{ tin.noi_dung }}</div>
+</article>
+<p><a href="{{ url_for('public.tin_tuc') }}">← Tất cả tin tức</a></p>
+{% endblock %}

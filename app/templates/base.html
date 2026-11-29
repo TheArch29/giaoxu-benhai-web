@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Giáo xứ Bến Hải{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('public.home') }}">Giáo xứ Bến Hải</a>
+      {# Menu điện thoại dùng <details>: mở/đóng không cần JavaScript #}
+      <details class="nav-toggle">
+        <summary>Menu</summary>
+        {% include "_nav.html" %}
+      </details>
+      <div class="nav-desktop">{% include "_nav.html" %}</div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash flash-{{ category }}" role="alert">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Giáo xứ Bến Hải · <a href="{{ url_for('public.lien_he') }}">Liên hệ</a></p>
+    </div>
+  </footer>
+</body>
+</html>

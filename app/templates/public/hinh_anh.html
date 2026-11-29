@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pager %}
+{% block title %}Hình ảnh · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<h1>Hình ảnh</h1>
+{% if ds.items %}
+  <div class="gallery">
+    {% for anh in ds.items %}
+      <figure>
+        <a href="{{ url_for('static', filename='uploads/' ~ anh.duong_dan) }}">
+          <img src="{{ url_for('static', filename='uploads/' ~ anh.duong_dan) }}" alt="{{ anh.chu_thich or 'Hình ảnh giáo xứ' }}" loading="lazy">
+        </a>
+        {% if anh.chu_thich %}<figcaption>{{ anh.chu_thich }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+  {{ pager(ds, 'public.hinh_anh') }}
+{% else %}
+  <p class="muted">Chưa có hình ảnh.</p>
+{% endif %}
+{% endblock %}

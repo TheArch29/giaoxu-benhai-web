@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Thông tin và điểm · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<h1>Thông tin và điểm</h1>
+<section class="card">
+  <p><strong>{% if tn.ten_thanh %}{{ tn.ten_thanh }} {% endif %}{{ tn.ho_ten }}</strong></p>
+  <p>Mã TN: {{ tn.ma_tn }} · Lớp: {{ tn.lop.ten_lop if tn.lop else "Chưa xếp lớp" }}</p>
+</section>
+
+{% if nam_hoc %}
+  {% if nam_hoc_list|length > 1 %}
+  <form method="get" class="inline-form">
+    <label for="nam_hoc">Năm học</label>
+    <select id="nam_hoc" name="nam_hoc">
+      {% for n in nam_hoc_list %}<option value="{{ n }}" {% if n == nam_hoc %}selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+    <button type="submit">Xem</button>
+  </form>
+  {% endif %}
+
+  <h2>Năm học {{ nam_hoc }}</h2>
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th></th>{% for hk in hoc_ky %}<th>Học kỳ {{ hk.hoc_ky }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      <tr><th>15 phút</th>{% for hk in hoc_ky %}<td>{{ hk.diem_15p|diem }}</td>{% endfor %}</tr>
+      <tr><th>1 tiết</th>{% for hk in hoc_ky %}<td>{{ hk.diem_1_tiet|diem }}</td>{% endfor %}</tr>
+      <tr><th>Cuối kỳ</th>{% for hk in hoc_ky %}<td>{{ hk.diem_cuoi_ky|diem }}</td>{% endfor %}</tr>
+      <tr><th>TB kiểm tra</th>{% for hk in hoc_ky %}<td>{{ hk.tb_kiem_tra|diem }}</td>{% endfor %}</tr>
+      <tr><th>Chuyên cần</th>{% for hk in hoc_ky %}<td>{{ hk.chuyen_can|diem }}{% if hk.tong_so_buoi %}<br><span class="muted">{{ hk.so_co_mat }}/{{ hk.tong_so_buoi }} buổi</span>{% endif %}</td>{% endfor %}</tr>
+      <tr class="row-strong"><th>TB học kỳ</th>{% for hk in hoc_ky %}<td>{{ hk.tb_hoc_ky|diem }}</td>{% endfor %}</tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="total">TB cả năm: <strong>{{ tb_nam|diem }}</strong></p>
+{% else %}
+  <p class="muted">Chưa có dữ liệu điểm và điểm danh.</p>
+{% endif %}
+{% endblock %}

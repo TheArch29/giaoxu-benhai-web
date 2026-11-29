@@ -1,0 +1,27 @@
+<nav aria-label="Menu chính">
+  <ul class="nav">
+    <li><a href="{{ url_for('public.home') }}">Trang chủ</a></li>
+    <li><a href="{{ url_for('public.thong_tin') }}">Thông tin</a></li>
+    <li><a href="{{ url_for('public.gio_le') }}">Giờ lễ</a></li>
+    <li><a href="{{ url_for('public.loi_chua') }}">Lời Chúa</a></li>
+    <li><a href="{{ url_for('public.tin_tuc') }}">Tin tức</a></li>
+    <li><a href="{{ url_for('public.hinh_anh') }}">Hình ảnh</a></li>
+    <li><a href="{{ url_for('thieu_nhi.lich') }}">Thiếu nhi</a></li>
+    <li><a href="{{ url_for('public.lien_he') }}">Liên hệ</a></li>
+    {% if current_user.is_authenticated %}
+      {% if current_user.is_admin %}
+        <li><a href="{{ url_for('admin.index') }}">Quản trị</a></li>
+      {% else %}
+        <li><a href="{{ url_for('thieu_nhi.thong_tin') }}">Điểm của em</a></li>
+      {% endif %}
+      <li>
+        <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="link-button">Đăng xuất</button>
+        </form>
+      </li>
+    {% else %}
+      <li><a href="{{ url_for('auth.login') }}">Đăng nhập</a></li>
+    {% endif %}
+  </ul>
+</nav>

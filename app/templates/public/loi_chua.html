@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Lời Chúa hôm nay · Giáo xứ Bến Hải{% endblock %}
+{% block content %}
+<h1>Lời Chúa hôm nay</h1>
+<p class="muted">{{ hom_nay|ngay }}</p>
+{% if loi_chua %}
+  <article class="card">
+    {% if loi_chua.trich_dan %}<h2>{{ loi_chua.trich_dan }}</h2>{% endif %}
+    <div class="prose">{{ loi_chua.noi_dung }}</div>
+    {% if loi_chua.nguon %}<p class="muted">Nguồn: {{ loi_chua.nguon }}</p>{% endif %}
+  </article>
+{% else %}
+  <p class="muted">Chưa có Lời Chúa cho hôm nay.</p>
+{% endif %}
+{% endblock %}

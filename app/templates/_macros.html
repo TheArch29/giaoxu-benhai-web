@@ -1,0 +1,35 @@
+{% macro field(f) %}
+  <div class="field">
+    {{ f.label }}
+    {{ f(**kwargs) }}
+    {% for e in f.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro pager(ds, endpoint) %}
+  {% if ds.pages > 1 %}
+  <nav class="pager" aria-label="Phân trang">
+    {% if ds.has_prev %}<a href="{{ url_for(endpoint, trang=ds.prev_num, **kwargs) }}">← Trang trước</a>{% endif %}
+    <span>Trang {{ ds.page }}/{{ ds.pages }}</span>
+    {% if ds.has_next %}<a href="{{ url_for(endpoint, trang=ds.next_num, **kwargs) }}">Trang sau →</a>{% endif %}
+  </nav>
+  {% endif %}
+{% endmacro %}
+
+{% macro gio_le_list(le_thuong, le_trong) %}
+  {% if le_trong %}
+    <ul class="mass-list">
+      {% for le in le_trong %}
+        <li><strong>{{ le.gio|gio }}</strong> {{ le.ten_le }}{% if le.ghi_chu %} · {{ le.ghi_chu }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if le_thuong %}
+    <ul class="mass-list">
+      {% for le in le_thuong %}
+        <li><strong>{{ le.gio|gio }}</strong>{% if le.ghi_chu %} · {{ le.ghi_chu }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if not le_thuong and not le_trong %}<p class="muted">Chưa có giờ lễ.</p>{% endif %}
+{% endmacro %}

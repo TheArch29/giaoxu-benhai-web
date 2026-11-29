@@ -1,0 +1,20 @@
+{% extends "admin/_layout.html" %}
+{% from "_macros.html" import field %}
+{% block admin %}
+<h1>{{ muc.title }}: {{ tieu_de }}</h1>
+{% if obj and slug == 'hinh-anh' %}
+  <img class="preview" src="{{ url_for('static', filename='uploads/' ~ obj.duong_dan) }}" alt="">
+{% endif %}
+<form method="post" enctype="multipart/form-data" novalidate class="card">
+  {{ form.hidden_tag() }}
+  {% for f in form if f.type not in ('CSRFTokenField', 'HiddenField') %}
+    {% if f.type == 'TextAreaField' %}
+      {{ field(f, rows=8) }}
+    {% else %}
+      {{ field(f) }}
+    {% endif %}
+  {% endfor %}
+  <button type="submit">Lưu</button>
+  <a href="{{ url_for('admin.danh_sach', slug=slug) }}">Hủy</a>
+</form>
+{% endblock %}

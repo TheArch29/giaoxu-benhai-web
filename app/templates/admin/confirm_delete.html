@@ -1,0 +1,13 @@
+{% extends "admin/_layout.html" %}
+{% block admin %}
+<section class="card narrow">
+  <h1>Xóa khỏi “{{ muc.title }}”?</h1>
+  <p>{{ mo_ta }}</p>
+  <p class="muted">Thao tác này không hoàn tác được.</p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <button type="submit" class="danger">Xóa</button>
+    <a href="{{ url_for('admin.danh_sach', slug=slug) }}">Hủy</a>
+  </form>
+</section>
+{% endblock %}
