@@ -1,35 +1,59 @@
-{% macro field(f) %}
+{% from "_icons.html" import icon %}
+
+{# Ô nhập có nhãn hiển thị, gợi ý và lỗi ngay dưới ô (gắn aria-describedby) #}
+{% macro field(f, hint=None) %}
+  {% set ids = [] %}
+  {% if hint %}{% set _ = ids.append(f.id ~ '-hint') %}{% endif %}
+  {% if f.errors %}{% set _ = ids.append(f.id ~ '-error') %}{% endif %}
   <div class="field">
     {{ f.label }}
-    {{ f(**kwargs) }}
-    {% for e in f.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+    {% if hint %}<p class="field-hint" id="{{ f.id }}-hint">{{ hint }}</p>{% endif %}
+    {% if f.errors %}
+      {{ f(aria_invalid='true', aria_describedby=ids|join(' '), **kwargs) }}
+      <p class="field-error" id="{{ f.id }}-error">{{ icon('info', 16) }} {{ f.errors[0] }}</p>
+    {% elif ids %}
+      {{ f(aria_describedby=ids|join(' '), **kwargs) }}
+    {% else %}
+      {{ f(**kwargs) }}
+    {% endif %}
   </div>
 {% endmacro %}
 
 {% macro pager(ds, endpoint) %}
   {% if ds.pages > 1 %}
   <nav class="pager" aria-label="Phân trang">
-    {% if ds.has_prev %}<a href="{{ url_for(endpoint, trang=ds.prev_num, **kwargs) }}">← Trang trước</a>{% endif %}
-    <span>Trang {{ ds.page }}/{{ ds.pages }}</span>
-    {% if ds.has_next %}<a href="{{ url_for(endpoint, trang=ds.next_num, **kwargs) }}">Trang sau →</a>{% endif %}
+    {% if ds.has_prev %}<a class="button button-ghost" href="{{ url_for(endpoint, trang=ds.prev_num, **kwargs) }}">{{ icon('chevron-left', 20) }} Trang trước</a>{% else %}<span></span>{% endif %}
+    <span class="muted">Trang {{ ds.page }}/{{ ds.pages }}</span>
+    {% if ds.has_next %}<a class="button button-ghost" href="{{ url_for(endpoint, trang=ds.next_num, **kwargs) }}">Trang sau {{ icon('chevron-right', 20) }}</a>{% else %}<span></span>{% endif %}
   </nav>
   {% endif %}
 {% endmacro %}
 
-{% macro gio_le_list(le_thuong, le_trong) %}
-  {% if le_trong %}
-    <ul class="mass-list">
-      {% for le in le_trong %}
-        <li><strong>{{ le.gio|gio }}</strong> {{ le.ten_le }}{% if le.ghi_chu %} · {{ le.ghi_chu }}{% endif %}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-  {% if le_thuong %}
-    <ul class="mass-list">
-      {% for le in le_thuong %}
-        <li><strong>{{ le.gio|gio }}</strong>{% if le.ghi_chu %} · {{ le.ghi_chu }}{% endif %}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-  {% if not le_thuong and not le_trong %}<p class="muted">Chưa có giờ lễ.</p>{% endif %}
+{% macro empty(text, ic='info') %}
+  <div class="empty">{{ icon(ic, 22) }}<p>{{ text }}</p></div>
+{% endmacro %}
+
+{% macro date_block(d) %}
+  <span class="date-block" aria-hidden="true">
+    <span class="dow">{{ d|thu|replace('Chủ nhật', 'CN')|upper }}</span>
+    <span class="day">{{ d.day }}</span>
+    <span class="mon">Th {{ d.month }}</span>
+  </span>
+{% endmacro %}
+
+{% macro news_list(items, LOAI_TIN, excerpt=False) %}
+  <ul class="news-list">
+    {% for tin in items %}
+      <li>
+        <a class="news-item" href="{{ url_for('public.tin_chi_tiet', tin_id=tin.id) }}">
+          <span class="news-meta">
+            <span class="tag {{ 'tag-gold' if tin.loai == 'thong_bao' }}">{{ icon('megaphone' if tin.loai == 'thong_bao' else 'newspaper', 14) }} {{ LOAI_TIN[tin.loai] }}</span>
+            <time datetime="{{ tin.ngay_dang.isoformat() }}">{{ tin.ngay_dang|ngay }}</time>
+          </span>
+          <span class="news-title">{{ tin.tieu_de }}</span>
+          {% if excerpt %}<p class="news-excerpt">{{ tin.noi_dung|truncate(160) }}</p>{% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
 {% endmacro %}

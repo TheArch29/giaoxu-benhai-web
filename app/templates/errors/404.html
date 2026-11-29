@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Không tìm thấy trang · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>Không tìm thấy trang</h1>
-<p><a href="{{ url_for('public.home') }}">Về trang chủ</a></p>
+<section class="error-page">
+  <p class="code">404</p>
+  <h1>Không tìm thấy trang</h1>
+  <p class="muted">Đường dẫn có thể đã thay đổi hoặc không còn tồn tại.</p>
+  <a class="button" href="{{ url_for('public.home') }}">Về trang chủ</a>
+</section>
 {% endblock %}

@@ -5,9 +5,14 @@ from zoneinfo import ZoneInfo
 from flask import current_app
 
 
+def now_vn() -> datetime:
+    """Thời điểm hiện tại theo giờ Việt Nam (không theo giờ máy chủ)."""
+    return datetime.now(ZoneInfo(current_app.config["TIMEZONE"]))
+
+
 def today() -> date:
-    """Ngày hôm nay theo giờ Việt Nam (không theo giờ máy chủ)."""
-    return datetime.now(ZoneInfo(current_app.config["TIMEZONE"])).date()
+    """Ngày hôm nay theo giờ Việt Nam."""
+    return now_vn().date()
 
 
 def normalize_phone(raw: str) -> str:

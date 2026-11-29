@@ -1,21 +1,26 @@
 {% extends "base.html" %}
-{% from "_macros.html" import pager %}
+{% from "_icons.html" import icon %}
+{% from "_macros.html" import pager, empty %}
 {% block title %}Hình ảnh · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>Hình ảnh</h1>
+<header class="page-head">
+  <p class="eyebrow">{{ icon('images', 18) }} Giáo xứ</p>
+  <h1>Hình ảnh</h1>
+  <p>Bấm vào ảnh để xem cỡ lớn.</p>
+</header>
 {% if ds.items %}
   <div class="gallery">
     {% for anh in ds.items %}
       <figure>
         <a href="{{ url_for('static', filename='uploads/' ~ anh.duong_dan) }}">
-          <img src="{{ url_for('static', filename='uploads/' ~ anh.duong_dan) }}" alt="{{ anh.chu_thich or 'Hình ảnh giáo xứ' }}" loading="lazy">
+          <img src="{{ url_for('static', filename='uploads/' ~ anh.duong_dan) }}" alt="{{ anh.chu_thich or 'Hình ảnh giáo xứ ngày ' ~ (anh.ngay_dang|ngay) }}" loading="lazy" width="400" height="400">
         </a>
-        {% if anh.chu_thich %}<figcaption>{{ anh.chu_thich }}</figcaption>{% endif %}
+        <figcaption>{% if anh.chu_thich %}{{ anh.chu_thich }} · {% endif %}<time datetime="{{ anh.ngay_dang.isoformat() }}">{{ anh.ngay_dang|ngay }}</time></figcaption>
       </figure>
     {% endfor %}
   </div>
   {{ pager(ds, 'public.hinh_anh') }}
 {% else %}
-  <p class="muted">Chưa có hình ảnh.</p>
+  {{ empty("Chưa có hình ảnh.", 'images') }}
 {% endif %}
 {% endblock %}

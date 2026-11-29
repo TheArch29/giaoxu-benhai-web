@@ -1,39 +1,89 @@
 {% extends "base.html" %}
-{% from "_macros.html" import gio_le_list %}
+{% from "_icons.html" import icon %}
+{% from "_macros.html" import empty, news_list, date_block %}
 {% block content %}
-<section class="card">
-  <h1>Giờ lễ hôm nay</h1>
-  <p class="muted">{{ ["Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7","Chủ nhật"][hom_nay.weekday()] }}, {{ hom_nay|ngay }}</p>
-  {{ gio_le_list(le_thuong, le_trong) }}
-  <p><a href="{{ url_for('public.gio_le') }}">Xem thêm giờ lễ →</a></p>
-</section>
+<div class="home-top">
+  <section class="today" aria-labelledby="hom-nay">
+    <h1 id="hom-nay">Hôm nay</h1>
+    <p class="today-date">{{ hom_nay|thu }}, ngày {{ hom_nay|ngay }}</p>
 
-<section class="card">
-  <h2>Lời Chúa hôm nay</h2>
-  {% if loi_chua %}
-    {% if loi_chua.trich_dan %}<p class="muted">{{ loi_chua.trich_dan }}</p>{% endif %}
-    <p class="excerpt">{{ loi_chua.noi_dung|truncate(300) }}</p>
-    <p><a href="{{ url_for('public.loi_chua') }}">Đọc tiếp →</a></p>
-  {% else %}
-    <p class="muted">Chưa có Lời Chúa cho hôm nay.</p>
-  {% endif %}
-</section>
+    {% if ke_tiep %}
+      <div class="next-mass">
+        <span class="time">{{ ke_tiep.gio|gio }}</span>
+        <span>
+          <span class="label">Thánh lễ kế tiếp</span>
+          <strong>
+            {% if ke_tiep.offset == 0 %}Hôm nay{% elif ke_tiep.offset == 1 %}Ngày mai{% else %}{{ ke_tiep.ngay|thu }}, {{ ke_tiep.ngay|ngay }}{% endif %}
+            {% if ke_tiep.ten_le %} · {{ ke_tiep.ten_le }}{% endif %}
+          </strong>
+        </span>
+      </div>
+    {% endif %}
 
-<section class="card">
-  <h2>Tin tức, thông báo mới</h2>
-  {% if tin_moi %}
-    <ul class="news-list">
-      {% for tin in tin_moi %}
-        <li>
-          <span class="tag">{{ LOAI_TIN[tin.loai] }}</span>
-          <a href="{{ url_for('public.tin_chi_tiet', tin_id=tin.id) }}">{{ tin.tieu_de }}</a>
-          <span class="muted">{{ tin.ngay_dang|ngay }}</span>
-        </li>
-      {% endfor %}
-    </ul>
-    <p><a href="{{ url_for('public.tin_tuc') }}">Tất cả tin tức →</a></p>
-  {% else %}
-    <p class="muted">Chưa có tin nào.</p>
-  {% endif %}
-</section>
+    {% if le_thuong or le_trong %}
+      <p class="today-sub">Các thánh lễ trong ngày</p>
+      <ul class="chips">
+        {% for le in le_trong %}
+          <li class="chip chip-gold {{ 'chip-past' if le.gio <= gio_hien_tai }}">{{ le.gio|gio }} <small>{{ le.ten_le }}</small></li>
+        {% endfor %}
+        {% for le in le_thuong %}
+          <li class="chip {{ 'chip-past' if le.gio <= gio_hien_tai }}">{{ le.gio|gio }}{% if le.ghi_chu %} <small>{{ le.ghi_chu }}</small>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Hôm nay chưa có giờ lễ.</p>
+    {% endif %}
+    <a class="more-link" href="{{ url_for('public.gio_le') }}">Xem giờ lễ cả tuần {{ icon('chevron-right', 20) }}</a>
+  </section>
+
+  <ul class="quick-links" aria-label="Truy cập nhanh">
+    <li><a href="{{ url_for('public.gio_le') }}"><span class="icon-wrap">{{ icon('clock') }}</span>Giờ lễ<small>Lễ thường, lễ trọng</small></a></li>
+    <li><a href="{{ url_for('public.loi_chua') }}"><span class="icon-wrap">{{ icon('book-open') }}</span>Lời Chúa<small>Bài đọc hôm nay</small></a></li>
+    <li><a href="{{ url_for('public.tin_tuc') }}"><span class="icon-wrap">{{ icon('newspaper') }}</span>Tin tức<small>Tin, thông báo</small></a></li>
+    <li><a href="{{ url_for('thieu_nhi.lich') }}"><span class="icon-wrap">{{ icon('users') }}</span>Thiếu nhi<small>Lịch sinh hoạt</small></a></li>
+    <li><a href="{{ url_for('thieu_nhi.thong_tin') }}"><span class="icon-wrap">{{ icon('graduation-cap') }}</span>Điểm của em<small>Cần đăng nhập</small></a></li>
+    <li><a href="{{ url_for('public.hinh_anh') }}"><span class="icon-wrap">{{ icon('images') }}</span>Hình ảnh<small>Hoạt động giáo xứ</small></a></li>
+  </ul>
+</div>
+
+<div class="home-grid">
+  <div>
+    <section class="card" aria-labelledby="loi-chua-title">
+      <div class="card-head">
+        <h2 id="loi-chua-title">{{ icon('book-open') }} Lời Chúa hôm nay</h2>
+      </div>
+      {% if loi_chua %}
+        {% if loi_chua.trich_dan %}<p class="citation">{{ loi_chua.trich_dan }}</p>{% endif %}
+        <blockquote class="scripture-excerpt">{{ loi_chua.noi_dung|truncate(280) }}</blockquote>
+        <a class="more-link" href="{{ url_for('public.loi_chua') }}">Đọc trọn bài {{ icon('chevron-right', 20) }}</a>
+      {% else %}
+        {{ empty("Chưa có Lời Chúa cho hôm nay.", 'book-open') }}
+      {% endif %}
+    </section>
+
+    <section class="card" aria-labelledby="tin-title">
+      <div class="card-head">
+        <h2 id="tin-title">{{ icon('newspaper') }} Tin tức, thông báo</h2>
+        {% if tin_moi %}<a class="more-link" href="{{ url_for('public.tin_tuc') }}">Tất cả {{ icon('chevron-right', 20) }}</a>{% endif %}
+      </div>
+      {% if tin_moi %}{{ news_list(tin_moi, LOAI_TIN) }}{% else %}{{ empty("Chưa có tin nào.", 'newspaper') }}{% endif %}
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="tn-title">
+    <div class="card-head">
+      <h2 id="tn-title">{{ icon('users') }} Thiếu nhi sắp tới</h2>
+    </div>
+    {% if lich_sap_toi %}
+      <ul class="agenda">
+        {% for muc in lich_sap_toi %}
+          <li>{{ date_block(muc.ngay) }}<div class="content"><span class="visually-hidden">{{ muc.ngay|thu }} {{ muc.ngay|ngay }}: </span><span class="prose">{{ muc.noi_dung }}</span></div></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      {{ empty("Chưa có lịch sinh hoạt sắp tới.", 'calendar-days') }}
+    {% endif %}
+    <a class="more-link" href="{{ url_for('thieu_nhi.lich') }}">Lịch cả tháng {{ icon('chevron-right', 20) }}</a>
+  </section>
+</div>
 {% endblock %}

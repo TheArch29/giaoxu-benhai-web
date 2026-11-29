@@ -1,18 +1,23 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}Chọn tài khoản · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<section class="card narrow">
-  <h1>Chọn tài khoản</h1>
-  <p class="muted">Số điện thoại này có nhiều em dùng cùng mật khẩu. Chọn em cần xem:</p>
+<section class="card auth-card">
+  <span class="auth-icon">{{ icon('users', 28) }}</span>
+  <h1>Chọn em cần xem</h1>
+  <p class="muted">Số điện thoại này có nhiều em dùng cùng mật khẩu.</p>
   <form method="post">
     {{ form.hidden_tag() }}
-    {% for u in ds %}
-      <label class="choice">
-        <input type="radio" name="user_id" value="{{ u.id }}" {% if loop.first %}checked{% endif %}>
-        {% if u.thieu_nhi.ten_thanh %}{{ u.thieu_nhi.ten_thanh }} {% endif %}{{ u.thieu_nhi.ho_ten }} ({{ u.ma_tn }})
-      </label>
-    {% endfor %}
-    <button type="submit">Tiếp tục</button>
+    <fieldset class="choice-list">
+      <legend class="visually-hidden">Danh sách tài khoản</legend>
+      {% for u in ds %}
+        <label class="choice">
+          <input type="radio" name="user_id" value="{{ u.id }}" {% if loop.first %}checked{% endif %}>
+          <span><strong>{% if u.thieu_nhi.ten_thanh %}{{ u.thieu_nhi.ten_thanh }} {% endif %}{{ u.thieu_nhi.ho_ten }}</strong><br><span class="muted">Mã TN: {{ u.ma_tn }}</span></span>
+        </label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit" class="button-block">Tiếp tục</button>
   </form>
 </section>
 {% endblock %}

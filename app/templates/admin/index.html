@@ -1,14 +1,14 @@
 {% extends "admin/_layout.html" %}
 {% block admin %}
-<h1>Quản trị</h1>
-<table>
-  <thead><tr><th>Mục</th><th>Số dòng</th></tr></thead>
-  <tbody>
-    {% for slug, (title, count) in thong_ke.items() %}
-      <tr><td><a href="{{ url_for('admin.danh_sach', slug=slug) }}">{{ title }}</a></td><td>{{ count }}</td></tr>
-    {% endfor %}
-    <tr><td>Thiếu nhi (đồng bộ, chỉ xem)</td><td>{{ so_thieu_nhi }}</td></tr>
-    <tr><td>Tài khoản thiếu nhi đã đăng ký</td><td>{{ so_tai_khoan }}</td></tr>
-  </tbody>
-</table>
+<header class="page-head">
+  <h1>Quản trị</h1>
+  <p>Chọn mục để thêm, sửa hoặc xóa nội dung.</p>
+</header>
+<ul class="stat-grid">
+  {% for slug, (title, count) in thong_ke.items() %}
+    <li><a class="stat" href="{{ url_for('admin.danh_sach', slug=slug) }}"><span class="num">{{ count }}</span><span class="lbl">{{ title }}</span></a></li>
+  {% endfor %}
+  <li><div class="stat"><span class="num">{{ so_thieu_nhi }}</span><span class="lbl">Thiếu nhi</span><small>Đồng bộ, chỉ xem</small></div></li>
+  <li><div class="stat"><span class="num">{{ so_tai_khoan }}</span><span class="lbl">Tài khoản đã đăng ký</span><small>Phụ huynh tự đăng ký</small></div></li>
+</ul>
 {% endblock %}

@@ -1,7 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Thông tin · Giáo xứ Bến Hải{% endblock %}
+{% from "_macros.html" import empty %}
+{% block title %}Giới thiệu · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>Thông tin giáo xứ</h1>
+<header class="page-head">
+  <p class="eyebrow">Giáo xứ</p>
+  <h1>Giới thiệu giáo xứ</h1>
+</header>
 {# TODO: thay bằng bài giới thiệu THẬT do giáo xứ cung cấp. Không tự đặt nội dung. #}
-<p class="muted">Nội dung đang được cập nhật.</p>
+{{ empty("Nội dung giới thiệu đang được cập nhật.", 'church') }}
 {% endblock %}

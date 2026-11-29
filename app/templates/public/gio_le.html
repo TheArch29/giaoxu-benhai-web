@@ -1,44 +1,52 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_macros.html" import empty, date_block %}
 {% block title %}Giờ lễ · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>Giờ lễ</h1>
+<header class="page-head">
+  <p class="eyebrow">{{ icon('clock', 18) }} Phụng vụ</p>
+  <h1>Giờ lễ</h1>
+  <p>Giờ lễ thường cố định hằng tuần. Lễ trọng có giờ riêng sẽ được cập nhật ngay khi có thông báo.</p>
+</header>
 
-<section class="card">
-  <h2>Lễ trọng sắp tới</h2>
-  {% if le_trong_sap_toi %}
-    <table>
-      <thead><tr><th>Ngày</th><th>Giờ</th><th>Lễ</th></tr></thead>
-      <tbody>
-        {% for le in le_trong_sap_toi %}
-          <tr>
-            <td>{{ le.ngay|ngay }}</td>
-            <td>{{ le.gio|gio }}</td>
-            <td>{{ le.ten_le }}{% if le.ghi_chu %}<br><span class="muted">{{ le.ghi_chu }}</span>{% endif %}</td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p class="muted">Hiện chưa có lễ trọng nào sắp tới.</p>
-  {% endif %}
-</section>
-
-<section class="card">
-  <h2>Giờ lễ thường</h2>
-  {% if theo_thu %}
-    <table>
-      <thead><tr><th>Ngày</th><th>Giờ lễ</th></tr></thead>
-      <tbody>
+<div class="gio-le-grid">
+  <section class="card" aria-labelledby="le-thuong">
+    <div class="card-head"><h2 id="le-thuong">{{ icon('calendar-days') }} Giờ lễ thường</h2></div>
+    {% if theo_thu %}
+      <ul class="week">
         {% for thu, ds in theo_thu|dictsort %}
-          <tr>
-            <td>{{ ds[0].thu_label }}</td>
-            <td>{% for le in ds %}{{ le.gio|gio }}{% if le.ghi_chu %} ({{ le.ghi_chu }}){% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</td>
-          </tr>
+          <li class="{{ 'is-today' if thu == thu_hom_nay }}">
+            <span class="day-name">{{ ds[0].thu_label }}{% if thu == thu_hom_nay %}<span class="today-badge">Hôm nay</span>{% endif %}</span>
+            <ul class="chips">
+              {% for le in ds %}<li class="chip">{{ le.gio|gio }}{% if le.ghi_chu %} <small>{{ le.ghi_chu }}</small>{% endif %}</li>{% endfor %}
+            </ul>
+          </li>
         {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p class="muted">Chưa có giờ lễ.</p>
-  {% endif %}
-</section>
+      </ul>
+    {% else %}
+      {{ empty("Chưa có giờ lễ.", 'clock') }}
+    {% endif %}
+  </section>
+
+  <section class="card" aria-labelledby="le-trong">
+    <div class="card-head"><h2 id="le-trong">{{ icon('bell') }} Lễ trọng sắp tới</h2></div>
+    {% if le_trong_sap_toi %}
+      <ul class="feast-list">
+        {% for le in le_trong_sap_toi %}
+          <li class="feast">
+            {{ date_block(le.ngay) }}
+            <div>
+              <p class="feast-name">{{ le.ten_le }}</p>
+              <p class="meta">{{ icon('clock', 18) }} {{ le.gio|gio }}</p>
+              <p class="feast-when">{{ le.ngay|thu }}, {{ le.ngay|ngay }}</p>
+              {% if le.ghi_chu %}<p class="muted feast-note">{{ le.ghi_chu }}</p>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      {{ empty("Hiện chưa có lễ trọng nào sắp tới.", 'bell') }}
+    {% endif %}
+  </section>
+</div>
 {% endblock %}

@@ -1,18 +1,20 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% from "_macros.html" import field %}
 {% block title %}Đăng ký · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<section class="card narrow">
-  <h1>Đăng ký tài khoản thiếu nhi</h1>
-  <p class="muted">Dành cho phụ huynh. Số điện thoại phải trùng với số đã khai với Ban học tập. Mỗi số điện thoại đăng ký tối đa 3 em.</p>
+<section class="card auth-card">
+  <span class="auth-icon">{{ icon('user-round', 28) }}</span>
+  <h1>Đăng ký tài khoản</h1>
+  <p class="muted">Mỗi em một tài khoản. Một số điện thoại đăng ký được tối đa 3 em.</p>
   <form method="post" novalidate>
     {{ form.hidden_tag() }}
-    {{ field(form.ma_tn, autocapitalize="characters") }}
-    {{ field(form.sdt, inputmode="tel", autocomplete="tel") }}
-    {{ field(form.password, autocomplete="new-password") }}
+    {{ field(form.ma_tn, hint="Mã do Ban học tập cấp cho em.", autocapitalize="characters") }}
+    {{ field(form.sdt, hint="Phải trùng với số đã khai với Ban học tập.", inputmode="tel", autocomplete="tel") }}
+    {{ field(form.password, hint="Tối thiểu 8 ký tự.", autocomplete="new-password") }}
     {{ field(form.password2, autocomplete="new-password") }}
-    <button type="submit">Đăng ký</button>
+    <button type="submit" class="button-block">Đăng ký</button>
   </form>
-  <p class="muted">Đã có tài khoản? <a href="{{ url_for('auth.login') }}">Đăng nhập</a></p>
+  <p class="auth-foot">Đã có tài khoản? <a href="{{ url_for('auth.login') }}">Đăng nhập</a></p>
 </section>
 {% endblock %}

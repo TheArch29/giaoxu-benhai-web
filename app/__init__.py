@@ -6,6 +6,7 @@ from flask import Flask, render_template
 
 from .config import Config, ProductionConfig
 from .extensions import csrf, db, login_manager
+from .models import THU_LABELS
 from .utils import fmt_diem
 
 
@@ -44,8 +45,10 @@ def create_app(config_object=None) -> Flask:
     app.register_blueprint(admin_bp)
 
     app.jinja_env.filters["diem"] = fmt_diem
+    app.jinja_env.filters["diem_o"] = lambda v: "–" if v is None else f"{v:.2f}"
     app.jinja_env.filters["ngay"] = lambda d: d.strftime("%d/%m/%Y") if d else ""
     app.jinja_env.filters["gio"] = lambda t: t.strftime("%H:%M") if t else ""
+    app.jinja_env.filters["thu"] = lambda d: THU_LABELS[d.weekday()] if d else ""
 
     @app.errorhandler(403)
     def forbidden(_e):

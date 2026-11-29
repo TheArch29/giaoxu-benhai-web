@@ -1,23 +1,38 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_macros.html" import empty, date_block %}
 {% block title %}Lịch sinh hoạt thiếu nhi · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>Lịch sinh hoạt thiếu nhi</h1>
+<header class="page-head">
+  <p class="eyebrow">{{ icon('users', 18) }} Thiếu nhi</p>
+  <h1>Lịch sinh hoạt thiếu nhi</h1>
+  <p>Học giáo lý, môi sinh và các buổi sinh hoạt chung của giáo xứ, cập nhật theo tháng.</p>
+</header>
+
 <nav class="month-nav" aria-label="Chọn tháng">
-  <a href="{{ url_for('thieu_nhi.lich', thang=thang_truoc.strftime('%Y-%m')) }}">← Tháng {{ thang_truoc.month }}</a>
+  <a href="{{ url_for('thieu_nhi.lich', thang=thang_truoc.strftime('%Y-%m')) }}" aria-label="Tháng {{ thang_truoc.month }}/{{ thang_truoc.year }}">{{ icon('chevron-left', 20) }} Th {{ thang_truoc.month }}</a>
   <strong>Tháng {{ dau_thang.month }}/{{ dau_thang.year }}</strong>
-  <a href="{{ url_for('thieu_nhi.lich', thang=thang_sau.strftime('%Y-%m')) }}">Tháng {{ thang_sau.month }} →</a>
+  <a href="{{ url_for('thieu_nhi.lich', thang=thang_sau.strftime('%Y-%m')) }}" aria-label="Tháng {{ thang_sau.month }}/{{ thang_sau.year }}">Th {{ thang_sau.month }} {{ icon('chevron-right', 20) }}</a>
 </nav>
-{% if ds %}
-  <table>
-    <thead><tr><th>Ngày</th><th>Nội dung</th></tr></thead>
-    <tbody>
+
+<section class="card">
+  {% if ds %}
+    <ul class="agenda">
       {% for muc in ds %}
-        <tr><td>{{ muc.ngay|ngay }}</td><td class="prose">{{ muc.noi_dung }}</td></tr>
+        <li>{{ date_block(muc.ngay) }}<div class="content"><span class="visually-hidden">{{ muc.ngay|thu }} {{ muc.ngay|ngay }}: </span><span class="prose">{{ muc.noi_dung }}</span></div></li>
       {% endfor %}
-    </tbody>
-  </table>
-{% else %}
-  <p class="muted">Chưa có lịch cho tháng này.</p>
-{% endif %}
-<p class="muted">Xem điểm và chuyên cần của em: <a href="{{ url_for('thieu_nhi.thong_tin') }}">Thông tin và điểm</a> (cần đăng nhập).</p>
+    </ul>
+  {% else %}
+    {{ empty("Chưa có lịch cho tháng này.", 'calendar-days') }}
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>{{ icon('graduation-cap') }} Điểm và chuyên cần</h2></div>
+  <p>Phụ huynh đăng nhập bằng mã TN hoặc số điện thoại để xem điểm và chuyên cần của em.</p>
+  <div class="actions-row">
+    <a class="button" href="{{ url_for('thieu_nhi.thong_tin') }}">{{ icon('log-in', 20) }} Xem điểm của em</a>
+    {% if not current_user.is_authenticated %}<a class="button button-ghost" href="{{ url_for('auth.register') }}">Đăng ký tài khoản</a>{% endif %}
+  </div>
+</section>
 {% endblock %}

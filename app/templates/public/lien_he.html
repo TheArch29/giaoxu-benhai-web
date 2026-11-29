@@ -1,7 +1,11 @@
 {% extends "base.html" %}
+{% from "_macros.html" import empty %}
 {% block title %}Liên hệ · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>Liên hệ</h1>
+<header class="page-head">
+  <p class="eyebrow">Giáo xứ</p>
+  <h1>Liên hệ</h1>
+</header>
 {# TODO: địa chỉ, số điện thoại văn phòng giáo xứ, bản đồ (ảnh tĩnh hoặc link) - dùng thông tin THẬT. #}
-<p class="muted">Thông tin liên hệ đang được cập nhật.</p>
+{{ empty("Thông tin liên hệ đang được cập nhật.", 'map-pin') }}
 {% endblock %}

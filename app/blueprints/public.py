@@ -1,9 +1,11 @@
 """Các trang công khai: mọi người xem được, không cần đăng nhập."""
+from datetime import timedelta
+
 from flask import Blueprint, abort, render_template, request
 
 from ..extensions import db
-from ..models import GioLeThuong, HinhAnh, LeTrong, LoiChua, TinTuc
-from ..utils import today
+from ..models import GioLeThuong, HinhAnh, LeTrong, LichThieuNhi, LoiChua, TinTuc
+from ..utils import now_vn, today
 
 bp = Blueprint("public", __name__)
 
@@ -17,15 +19,37 @@ def gio_le_trong_ngay(ngay):
     return le_thuong, le_trong
 
 
+def thanh_le_ke_tiep(now):
+    """Thánh lễ gần nhất sau thời điểm `now` (tìm trong 7 ngày tới), hoặc None."""
+    for offset in range(8):
+        ngay = now.date() + timedelta(days=offset)
+        le_thuong, le_trong = gio_le_trong_ngay(ngay)
+        ds = sorted(
+            [(le.gio, None) for le in le_thuong] + [(le.gio, le.ten_le) for le in le_trong],
+            key=lambda x: x[0],
+        )
+        for gio, ten_le in ds:
+            if offset > 0 or gio > now.time():
+                return {"ngay": ngay, "gio": gio, "ten_le": ten_le, "offset": offset}
+    return None
+
+
 @bp.route("/")
 def home():
-    hom_nay = today()
+    now = now_vn()
+    hom_nay = now.date()
     le_thuong, le_trong = gio_le_trong_ngay(hom_nay)
     return render_template(
         "public/home.html",
         hom_nay=hom_nay,
+        gio_hien_tai=now.time(),
         le_thuong=le_thuong,
         le_trong=le_trong,
+        ke_tiep=thanh_le_ke_tiep(now),
+        lich_sap_toi=LichThieuNhi.query.filter(LichThieuNhi.ngay >= hom_nay)
+        .order_by(LichThieuNhi.ngay)
+        .limit(3)
+        .all(),
         loi_chua=LoiChua.query.filter_by(ngay=hom_nay).first(),
         tin_moi=TinTuc.query.order_by(TinTuc.ngay_dang.desc(), TinTuc.id.desc()).limit(3).all(),
         LOAI_TIN=LOAI_TIN,
@@ -49,7 +73,10 @@ def gio_le():
         .all()
     )
     return render_template(
-        "public/gio_le.html", theo_thu=theo_thu, le_trong_sap_toi=le_trong_sap_toi
+        "public/gio_le.html",
+        theo_thu=theo_thu,
+        le_trong_sap_toi=le_trong_sap_toi,
+        thu_hom_nay=today().weekday(),
     )
 
 

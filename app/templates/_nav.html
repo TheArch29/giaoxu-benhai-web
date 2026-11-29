@@ -1,27 +1,36 @@
+{% from "_icons.html" import icon %}
+{% set items = [
+  ('public.home', 'Trang chủ', 'church'),
+  ('public.gio_le', 'Giờ lễ', 'clock'),
+  ('public.loi_chua', 'Lời Chúa', 'book-open'),
+  ('public.tin_tuc', 'Tin tức', 'newspaper'),
+  ('public.hinh_anh', 'Hình ảnh', 'images'),
+  ('thieu_nhi.lich', 'Thiếu nhi', 'users'),
+  ('public.thong_tin', 'Giới thiệu', 'info'),
+  ('public.lien_he', 'Liên hệ', 'phone'),
+] %}
+{% set ep = request.endpoint or '' %}
 <nav aria-label="Menu chính">
-  <ul class="nav">
-    <li><a href="{{ url_for('public.home') }}">Trang chủ</a></li>
-    <li><a href="{{ url_for('public.thong_tin') }}">Thông tin</a></li>
-    <li><a href="{{ url_for('public.gio_le') }}">Giờ lễ</a></li>
-    <li><a href="{{ url_for('public.loi_chua') }}">Lời Chúa</a></li>
-    <li><a href="{{ url_for('public.tin_tuc') }}">Tin tức</a></li>
-    <li><a href="{{ url_for('public.hinh_anh') }}">Hình ảnh</a></li>
-    <li><a href="{{ url_for('thieu_nhi.lich') }}">Thiếu nhi</a></li>
-    <li><a href="{{ url_for('public.lien_he') }}">Liên hệ</a></li>
+  <ul class="nav-list">
+    {% for endpoint, label, ic in items %}
+      {% set active = ep == endpoint
+          or (endpoint == 'public.tin_tuc' and ep == 'public.tin_chi_tiet')
+          or (endpoint == 'thieu_nhi.lich' and ep.startswith('thieu_nhi.')) %}
+      <li><a href="{{ url_for(endpoint) }}" {% if active %}aria-current="page"{% endif %}>{{ icon(ic, 20) }} {{ label }}</a></li>
+    {% endfor %}
+    <li class="nav-sep" role="presentation"></li>
     {% if current_user.is_authenticated %}
       {% if current_user.is_admin %}
-        <li><a href="{{ url_for('admin.index') }}">Quản trị</a></li>
-      {% else %}
-        <li><a href="{{ url_for('thieu_nhi.thong_tin') }}">Điểm của em</a></li>
+        <li class="nav-cta"><a href="{{ url_for('admin.index') }}" {% if ep.startswith('admin.') %}aria-current="page"{% endif %}>{{ icon('settings', 20) }} Quản trị</a></li>
       {% endif %}
       <li>
         <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="link-button">Đăng xuất</button>
+          <button type="submit" class="link-button">{{ icon('log-out', 20) }} Đăng xuất</button>
         </form>
       </li>
     {% else %}
-      <li><a href="{{ url_for('auth.login') }}">Đăng nhập</a></li>
+      <li class="nav-cta"><a href="{{ url_for('auth.login') }}" {% if ep.startswith('auth.') %}aria-current="page"{% endif %}>{{ icon('log-in', 20) }} Đăng nhập</a></li>
     {% endif %}
   </ul>
 </nav>

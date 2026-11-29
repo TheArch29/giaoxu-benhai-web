@@ -47,7 +47,8 @@ app/
     auth.py          /login, /register, /chon-tai-khoan, /logout
     admin.py         /admin (chỉ admin)
   templates/         giao diện HTML
-  static/css/        CSS (hiện là bản tạm, chờ thiết kế UI/UX)
+  static/css/        giao diện (xem docs/DESIGN.md)
+  static/fonts/      font tự host: Lora, Be Vietnam Pro (OFL)
 tests/               test tự động (pytest)
 ```
 

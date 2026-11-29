@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block title %}File quá lớn · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>File quá lớn</h1>
-<p>Ảnh tối đa 5 MB. Vui lòng giảm dung lượng ảnh rồi thử lại.</p>
+<section class="error-page">
+  <p class="code">413</p>
+  <h1>File quá lớn</h1>
+  <p class="muted">Ảnh tối đa 5 MB. Vui lòng giảm dung lượng ảnh rồi thử lại.</p>
+  <a class="button" href="{{ url_for('admin.danh_sach', slug='hinh-anh') }}">Quay lại</a>
+</section>
 {% endblock %}

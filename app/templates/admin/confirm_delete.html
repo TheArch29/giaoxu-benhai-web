@@ -1,13 +1,17 @@
 {% extends "admin/_layout.html" %}
+{% from "_icons.html" import icon %}
 {% block admin %}
-<section class="card narrow">
+<section class="card auth-card">
+  <span class="auth-icon auth-icon-danger">{{ icon('trash-2', 28) }}</span>
   <h1>Xóa khỏi “{{ muc.title }}”?</h1>
-  <p>{{ mo_ta }}</p>
+  <p><strong>{{ mo_ta }}</strong></p>
   <p class="muted">Thao tác này không hoàn tác được.</p>
   <form method="post">
     {{ form.hidden_tag() }}
-    <button type="submit" class="danger">Xóa</button>
-    <a href="{{ url_for('admin.danh_sach', slug=slug) }}">Hủy</a>
+    <div class="actions-row">
+      <button type="submit" class="danger">Xóa</button>
+      <a class="button button-ghost" href="{{ url_for('admin.danh_sach', slug=slug) }}">Hủy</a>
+    </div>
   </form>
 </section>
 {% endblock %}

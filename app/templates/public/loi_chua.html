@@ -1,15 +1,21 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_macros.html" import empty %}
 {% block title %}Lời Chúa hôm nay · Giáo xứ Bến Hải{% endblock %}
 {% block content %}
-<h1>Lời Chúa hôm nay</h1>
-<p class="muted">{{ hom_nay|ngay }}</p>
-{% if loi_chua %}
-  <article class="card">
-    {% if loi_chua.trich_dan %}<h2>{{ loi_chua.trich_dan }}</h2>{% endif %}
-    <div class="prose">{{ loi_chua.noi_dung }}</div>
-    {% if loi_chua.nguon %}<p class="muted">Nguồn: {{ loi_chua.nguon }}</p>{% endif %}
-  </article>
-{% else %}
-  <p class="muted">Chưa có Lời Chúa cho hôm nay.</p>
-{% endif %}
+<article class="reading">
+  <header class="page-head">
+    <p class="eyebrow">{{ icon('book-open', 18) }} {{ hom_nay|thu }}, {{ hom_nay|ngay }}</p>
+    <h1>Lời Chúa hôm nay</h1>
+  </header>
+  {% if loi_chua %}
+    <div class="card">
+      {% if loi_chua.trich_dan %}<p class="citation">{{ loi_chua.trich_dan }}</p>{% endif %}
+      <div class="scripture prose">{{ loi_chua.noi_dung }}</div>
+      {% if loi_chua.nguon %}<p class="source-note">Nguồn: {{ loi_chua.nguon }}</p>{% endif %}
+    </div>
+  {% else %}
+    {{ empty("Chưa có Lời Chúa cho hôm nay.", 'book-open') }}
+  {% endif %}
+</article>
 {% endblock %}

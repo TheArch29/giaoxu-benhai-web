@@ -1,30 +1,34 @@
 {% extends "admin/_layout.html" %}
+{% from "_icons.html" import icon %}
+{% from "_macros.html" import empty %}
 {% block admin %}
 <div class="list-header">
   <h1>{{ muc.title }}</h1>
-  <a class="button" href="{{ url_for('admin.them', slug=slug) }}">+ Thêm mới</a>
+  <a class="button" href="{{ url_for('admin.them', slug=slug) }}">{{ icon('plus', 20) }} Thêm mới</a>
 </div>
 {% if rows %}
-  <div class="table-scroll">
-  <table>
-    <thead>
-      <tr>{% if slug == 'hinh-anh' %}<th>Ảnh</th>{% endif %}{% for label, _ in muc.columns %}<th>{{ label }}</th>{% endfor %}<th></th></tr>
-    </thead>
-    <tbody>
-      {% for obj, cells in rows %}
-        <tr>
-          {% if slug == 'hinh-anh' %}<td><img class="thumb" src="{{ url_for('static', filename='uploads/' ~ obj.duong_dan) }}" alt=""></td>{% endif %}
-          {% for c in cells %}<td>{{ c }}</td>{% endfor %}
-          <td class="actions">
-            <a href="{{ url_for('admin.sua', slug=slug, obj_id=obj.id) }}">Sửa</a>
-            <a href="{{ url_for('admin.xoa', slug=slug, obj_id=obj.id) }}">Xóa</a>
-          </td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <div class="card table-scroll">
+    <table>
+      <thead>
+        <tr>{% if slug == 'hinh-anh' %}<th scope="col">Ảnh</th>{% endif %}{% for label, _ in muc.columns %}<th scope="col">{{ label }}</th>{% endfor %}<th scope="col"><span class="visually-hidden">Thao tác</span></th></tr>
+      </thead>
+      <tbody>
+        {% for obj, cells in rows %}
+          <tr>
+            {% if slug == 'hinh-anh' %}<td><img class="thumb" src="{{ url_for('static', filename='uploads/' ~ obj.duong_dan) }}" alt=""></td>{% endif %}
+            {% for c in cells %}<td>{{ c }}</td>{% endfor %}
+            <td>
+              <div class="row-actions">
+                <a href="{{ url_for('admin.sua', slug=slug, obj_id=obj.id) }}">{{ icon('pencil', 18) }} Sửa</a>
+                <a class="delete" href="{{ url_for('admin.xoa', slug=slug, obj_id=obj.id) }}">{{ icon('trash-2', 18) }} Xóa</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
 {% else %}
-  <p class="muted">Chưa có dữ liệu.</p>
+  {{ empty("Chưa có dữ liệu. Bấm “Thêm mới” để bắt đầu.") }}
 {% endif %}
 {% endblock %}
