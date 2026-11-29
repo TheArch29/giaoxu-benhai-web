@@ -24,6 +24,18 @@ Trên macOS hoặc Linux, thay `.venv\Scripts\activate` bằng `source .venv/bin
 
 Chạy test: `pytest`
 
+## Xem thử qua link online tạm (Windows)
+
+Chạy web trên máy và tạo link `https://....trycloudflare.com` để người khác mở được. Trong PowerShell, đứng ở thư mục dự án:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\xem-online.ps1
+```
+
+Script tự cài cloudflared (qua winget), tạo `.venv`, cài thư viện, tạo database, nạp giờ lễ, hỏi tạo admin nếu chưa có, chạy web với **debug tắt** và `SECRET_KEY` ngẫu nhiên, rồi in ra link. Bấm Ctrl+C để dừng.
+
+Chỉ dùng để xem thử: link đổi mỗi lần chạy, tắt máy là mất. Không nhập dữ liệu thật của thiếu nhi khi đang mở link công khai.
+
 ## Lệnh quản lý
 
 | Lệnh | Việc |
